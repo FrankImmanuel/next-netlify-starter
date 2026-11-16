@@ -6,7 +6,6 @@ export default function Style() {
     <div className="container">
       <Head>
         <title>Next.js Starter!</title>
-        <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className='d-flex justify-content-start align-items-start flex-column'>
 
