@@ -1,14 +1,14 @@
 import Head from 'next/head';
 import { INDEXABLE, SITE_URL, PHOTOGRAPHER, absoluteUrl, jsonLd } from '../lib/seo.mjs';
 
-export default function Seo({title='Photographs', description='Photographs by Samuel Sjöblom. Unplanned moments, ordinary places, and things worth looking at twice.', path='/', photo, type='CollectionPage', noindex=false}) {
+export default function Seo({title='Photographs', description='Photographs by Samuel Sjöblom. Unplanned moments, ordinary places, and things worth looking at twice.', path='/', photo, type='CollectionPage', language='en', noindex=false}) {
   const url = absoluteUrl(path);
   const name = `${title} — ${PHOTOGRAPHER} — snabb.studio`;
   const image = photo ? absoluteUrl(photo.src) : null;
   const graph = [
     {'@type':'Person','@id':`${SITE_URL}/#photographer`,name:PHOTOGRAPHER,url:`${SITE_URL}/about`},
     {'@type':'WebSite','@id':`${SITE_URL}/#website`,name:'snabb.studio',url:SITE_URL,inLanguage:'en',creator:{'@id':`${SITE_URL}/#photographer`}},
-    {'@type':type,'@id':url,url,name:title,description,inLanguage:'en',isPartOf:{'@id':`${SITE_URL}/#website`},creator:{'@id':`${SITE_URL}/#photographer`},...(image ? {primaryImageOfPage:{'@type':'ImageObject',contentUrl:image,width:photo.width,height:photo.height,creator:{'@id':`${SITE_URL}/#photographer`}}} : {})},
+    {'@type':type,'@id':url,url,name:title,description,inLanguage:language,isPartOf:{'@id':`${SITE_URL}/#website`},creator:{'@id':`${SITE_URL}/#photographer`},...(image ? {primaryImageOfPage:{'@type':'ImageObject',contentUrl:image,width:photo.width,height:photo.height,creator:{'@id':`${SITE_URL}/#photographer`}}} : {})},
   ];
   return <Head>
     <title>{name}</title>
