@@ -330,14 +330,8 @@ img {
   align-items: center;
 }
 .sequence .work {
-  margin: 0;
-  width: 72%;
-}
-.sequence .work:nth-child(3n + 2) {
-  width: 45%;
-}
-.sequence .work:nth-child(4n) {
-  width: 90%;
+  margin: 0 var(--photo-right, auto) 0 var(--photo-left, auto);
+  width: var(--series-width);
 }
 .about-layout {
   padding: 195px 10vw 140px;
@@ -503,13 +497,8 @@ img {
     gap: 65px;
   }
   .sequence .work {
-    width: 100%;
-  }
-  .sequence .work:nth-child(3n + 2) {
-    width: 74%;
-  }
-  .sequence .work:nth-child(4n) {
-    width: 100%;
+    margin-inline: auto;
+    width: var(--series-mobile-width);
   }
   .about-layout {
     padding: 155px 24px 85px;
@@ -1385,9 +1374,6 @@ svg {
   .journal-prototype .gallery:not(.sequence) .position-5 {
     grid-column: 2/6;
   }
-  .journal-prototype .sequence .work:nth-child(3n + 2) {
-    width: 85%;
-  }
 }
 
 /* Keep moving photo edges on their own composited layer. */
@@ -1456,12 +1442,6 @@ svg {
   margin-left: var(--photo-left);
   margin-right: var(--photo-right);
 }
-.journal-prototype .sequence .work.custom-span {
-  width: calc(100% * var(--photo-span) / 12);
-  margin-left: var(--photo-left);
-  margin-right: var(--photo-right);
-}
-.sequence .work.custom-span.solo-row > .photo-motion { width: 100%; }
 @media (max-width: 700px) {
   .journal-prototype .gallery:not(.sequence) .work.custom-span {
     grid-column: 1 / -1;
@@ -1472,11 +1452,4 @@ svg {
   .gallery .work.custom-span.solo-row > .photo-motion {
     width: calc((100% + 12px) * var(--mobile-span) / 6 - 12px);
   }
-  .journal-prototype .sequence .work,
-  .journal-prototype .sequence .work:nth-child(n) {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .sequence .work.custom-span.solo-row > .photo-motion { width: 100%; }
 }

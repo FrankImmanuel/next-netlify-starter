@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {photoLayout} from '../lib/photo-layout.mjs';
 import {applyAction,publicCatalog,emptyState} from '../lib/server/model.mjs';
-import {gallerySizes} from '../lib/images.mjs';
+import {gallerySizes, seriesImageSize} from '../lib/images.mjs';
 
 test('column widths round-trip through the catalog and can return to automatic',()=>{
   const state={...emptyState(),photos:[{id:'photo',status:'published',uploadedAt:'2026-09-18',width:1600,height:1000}]};
@@ -27,8 +27,19 @@ test('stable alignments stay in bounds for every span and reserve wide rows',()=
 });
 test('responsive image sizes follow custom spans instead of default positions',()=>{
   const layout=photoLayout({id:'wide',columnSpan:12});
-  assert.equal(gallerySizes(1,false,layout),'(max-width: 700px) calc(100vw - 40px), 86vw');
-  assert.equal(gallerySizes(1,true,layout),'(max-width: 700px) calc(100vw - 40px), 76vw');
+  assert.equal(gallerySizes(1,layout),'(max-width: 700px) calc(100vw - 40px), 86vw');
+});
+
+test('series photographs share a display area regardless of resolution or archive span',()=>{
+  const landscape=seriesImageSize({width:1500,height:1000,columnSpan:3});
+  const portrait=seriesImageSize({width:1000,height:1500});
+  assert.deepEqual(landscape,seriesImageSize({width:900,height:600,columnSpan:12}));
+  for (const key of ['--series-width','--series-mobile-width']) {
+    const area = (photo,ratio) => parseFloat(photo.style[key]) ** 2 / ratio;
+    assert.ok(Math.abs(area(landscape,1.5) - area(portrait,2/3)) < 1e-8);
+    assert.equal(seriesImageSize({width:5000,height:500}).style[key],'100%');
+  }
+  assert.equal(landscape.sizes,'(max-width: 700px) calc(100vw - 40px), 54.72vw');
 });
 
 test('pairs shrink the second image only when needed', async()=>{
@@ -57,7 +68,7 @@ test('wide images interrupt pairs and every small pair fits on desktop and mobil
     for(const layout of pair){
       assert.equal(layout.mobileStart,1);
       assert.equal(layout.mobileSpan,6);
-      assert.ok(gallerySizes(0,false,layout).startsWith("(max-width: 700px) calc(100vw - 40px)"));
+      assert.ok(gallerySizes(0,layout).startsWith("(max-width: 700px) calc(100vw - 40px)"));
     }
   }
 });
